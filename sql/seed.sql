@@ -1,4 +1,5 @@
 USE skillnest;
+SET NAMES utf8mb4;
 INSERT INTO categories(nom,descriptions)
 VALUE
 ("Developpement Web","Apprendre a creer des sites et applications web"),

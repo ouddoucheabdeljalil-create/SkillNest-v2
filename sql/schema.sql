@@ -1,6 +1,7 @@
 
 DROP DATABASE IF EXISTS skillnest;
 CREATE DATABASE skillnest;
+SET NAMES utf8mb4;
 USE skillnest;
 CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
