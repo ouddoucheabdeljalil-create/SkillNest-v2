@@ -33,5 +33,12 @@ FOREIGN KEY (categories_id) REFERENCES categories(id)
 ON DELETE RESTRICT
 ON UPDATE CASCADE;
 
-
+CREATE TABLE users (
+    id int AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50),
+    email VARCHAR(100) UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    role ENUM('apprenant' , 'admin') DEFAULT : 'apprenant',
+    date_creation DATE
+);
 
