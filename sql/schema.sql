@@ -34,7 +34,7 @@ ON DELETE RESTRICT
 ON UPDATE CASCADE;
 
 CREATE TABLE users (
-    id int AUTO_INCREMENT PRIMARY KEY,
+    user_id int AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(50),
     email VARCHAR(100) UNIQUE,
     password_hash VARCHAR(100) NOT NULL,
@@ -42,3 +42,10 @@ CREATE TABLE users (
     date_creation DATE
 );
 
+CREATE TABLE lessons (
+    lesson_id int AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(100),
+    position int,
+    duree_minutes int check (duree_minutes > 0),
+    courses_id int NOT NULL
+);
