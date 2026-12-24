@@ -33,5 +33,34 @@ FOREIGN KEY (categories_id) REFERENCES categories(id)
 ON DELETE RESTRICT
 ON UPDATE CASCADE;
 
+CREATE TABLE users (
+    id int AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50),
+    email VARCHAR(100) UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    role ENUM('apprenant' , 'admin') DEFAULT 'apprenant',
+    date_creation DATE DEFAULT (CURRENT_DATE)
+);
 
+CREATE TABLE lessons (
+    id int AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(100),
+    position int NOT NULL,
+    duree_minutes int NOT NULL check (duree_minutes > 0),
+    courses_id int NOT NULL,
+    FOREIGN KEY (courses_id) REFERENCES courses(id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+);
 
+CREATE TABLE enrollements(
+    id int AUTO_INCREMENT PRIMARY KEY,
+    date_inscreption DATE NOT NULL DEFAULT(CURRENT_DATE),
+    progression int check (progression >= 0 AND progression <= 100) DEFAULT 0 ,
+    users_id int NOT NULL,
+    courses_id int NOT NULL,
+    FOREIGN KEY (users_id) REFERENCES users(id),
+    FOREIGN KEY (courses_id) REFERENCES courses(id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE
+);
