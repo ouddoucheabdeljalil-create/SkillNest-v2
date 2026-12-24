@@ -84,6 +84,7 @@ VALUES
 ('Cours complet', 25, 2, 6),
 ('Projet final', 40, 3, 6);
 
+-- insert into enrollement
 INSERT INTO enrollements(users_id, courses_id, progression)
 VALUES
 (2, 1, 0),
