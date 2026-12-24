@@ -1,5 +1,5 @@
 USE skillnest;
-
+SET NAMES utf8mb4;
 SELECT titre , formateur , prix FROM courses ;
 -- +-------------------+----------------------+--------+
 -- | titre             | formateur            | prix   |
@@ -201,3 +201,121 @@ HAVING COUNT(*) >= 3;
 -- | Nadia Benali  |        3 |
 -- | Imane Rami    |        3 |
 -- +---------------+----------+
+
+--------------------------------------------------------------------- V2 ------------------------------------------------------
+
+SELECT courses.titre as courses, categories.nom as categories , lessons.titre as lessons
+FROM courses
+inner join categories
+ON categories.id = courses.categories_id
+inner join lessons
+ON courses.id = lessons.courses_id
+WHERE courses.etat = 'publie'
+ORDER BY courses.titre ;
+-- +------------+-------------------+-------------------------+
+-- | courses    | categories        | lessons                 |
+-- +------------+-------------------+-------------------------+
+-- | CSS        | Developpement Web | Exercices pratiques     |
+-- | CSS        | Developpement Web | Introduction            |
+-- | CSS        | Developpement Web | Les bases               |
+-- | JavaScript | Developpement Web | Concepts fondamentaux   |
+-- | JavaScript | Developpement Web | Introduction            |
+-- | JavaScript | Developpement Web | Projet pratique         |
+-- | MySQL      | Data Science      | Application pratique    |
+-- | MySQL      | Data Science      | Introduction            |
+-- | MySQL      | Data Science      | Les fondamentaux        |
+-- | PHP        | Developpement Web | Apprentissage des bases |
+-- | PHP        | Developpement Web | Découverte              |
+-- | PHP        | Developpement Web | Mise en pratique        |
+-- | Python     | Data Science      | Exercice final          |
+-- | Python     | Data Science      | Présentation            |
+-- | Python     | Data Science      | Techniques avancées     |
+-- | SQL Avance | Data Science      | Cours complet           |
+-- | SQL Avance | Data Science      | Introduction            |
+-- | SQL Avance | Data Science      | Projet final            |
+-- +------------+-------------------+-------------------------+
+
+SELECT courses.titre, COUNT(enrollements.id) AS nombre_inscrits
+FROM courses
+LEFT JOIN enrollements
+ON courses.id = enrollements.courses_id
+GROUP BY courses.id, courses.titre;
+-- +-------------------+-----------------+
+-- | CSS               |               4 |
+-- | JavaScript        |               4 |
+-- | PHP               |               3 |
+-- | MySQL             |               3 |
+-- | Python            |               3 |
+-- | SQL Avance        |               3 |
+-- | Excel             |               0 |
+-- | Power BI          |               0 |
+-- | Figma             |               0 |
+-- | UI UX Design      |               0 |
+-- | Photoshop         |               0 |
+-- | Marketing Digital |               0 |
+-- | SEO               |               0 |
+-- | Social Media      |               0 |
+-- | Anglais           |               0 |
+-- | Francais          |               0 |
+-- | Espagnol          |               0 |
+-- | React JS          |               0 |
+-- | Laravel           |               0 |
+-- | Machine Learning  |               0 |
+-- | Illustrator       |               0 |
+-- | Git et GitHub     |               0 |
+-- | Data Analysis     |               0 |
+-- | Communication     |               0 |
+-- +-------------------+-----------------+
+
+SELECT courses.titre , SUM(lessons.duree_minutes) as Mintutes 
+FROM courses 
+LEFT JOIN lessons
+ON courses.id = lessons.courses_id
+GROUP BY courses.titre;
+-- +-------------------+----------+
+-- | titre             | Mintutes |
+-- +-------------------+----------+
+-- | CSS               |       70 |
+-- | JavaScript        |       65 |
+-- | PHP               |       85 |
+-- | MySQL             |       70 |
+-- | Python            |       90 |
+-- | SQL Avance        |       75 |
+-- | Excel             |     NULL |
+-- | Power BI          |     NULL |
+-- | Figma             |     NULL |
+-- | UI UX Design      |     NULL |
+-- | Photoshop         |     NULL |
+-- | Marketing Digital |     NULL |
+-- | SEO               |     NULL |
+-- | Social Media      |     NULL |
+-- | Anglais           |     NULL |
+-- | Francais          |     NULL |
+-- | Espagnol          |     NULL |
+-- | React JS          |     NULL |
+-- | Laravel           |     NULL |
+-- | Machine Learning  |     NULL |
+-- | Illustrator       |     NULL |
+-- | Git et GitHub     |     NULL |
+-- | Data Analysis     |     NULL |
+-- | Communication     |     NULL |
+-- +-------------------+----------+
+
+SELECT users.nom , COUNT(enrollements.users_id) as total
+FROM users 
+LEFT JOIN enrollements
+ON users.id = enrollements.users_id
+GROUP by users.id
+HAVING total >= 2;
+-- +---------+-------+
+-- | nom     | total |
+-- +---------+-------+
+-- | Ahmed   |     3 |
+-- | Sara    |     3 |
+-- | Youssef |     3 |
+-- | Salma   |     3 |
+-- | Omar    |     2 |
+-- | Imane   |     2 |
+-- | Mehdi   |     2 |
+-- | Nadia   |     2 |
+-- +---------+-------+
