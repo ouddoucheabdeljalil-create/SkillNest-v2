@@ -39,3 +39,77 @@ VALUES
 ('Data Analysis', 'Analyser les donnees avec Python', 'Omar Naji', 'avance', 'en', 16, 550.00, 4.8, 115, 'publie', '2026-08-28', 3),
 ('Communication', 'Developper ses competences en communication', 'Youssef Alaoui', 'intermediaire', 'ar', 5, 180.00, 4.2, 70, 'publie', '2026-10-12', 6);
 
+-- Admin	08b1b23dbe60
+-- apprenat  856cd6fd170a
+INSERT INTO users (nom, email, password_hash, role)
+VALUES
+('Amin', 'admin@skillnest.com', '$2y$12$oWJNTVvfH3GnC.Icv2yTbugl8fs2lPX0A99PbvqOXuCtxF2IjvW6q', 'admin'),
+('Ahmed', 'ahmed@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Sara', 'sara@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Youssef', 'youssef@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Salma', 'salma@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Omar', 'omar@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Imane', 'imane@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Mehdi', 'mehdi@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant'),
+('Nadia', 'nadia@gmail.com', '$2y$12$fG/UOcNqZjs27snufBpZ9O/tl6wIcrIctsBcRNGqLu9zejejdStaK', 'apprenant');
+
+INSERT INTO lessons (titre, duree_minutes, position, courses_id)
+VALUES
+
+('Introduction', 15, 1, 1),
+('Les bases', 25, 2, 1),
+('Exercices pratiques', 30, 3, 1),
+
+
+('Introduction', 10, 1, 2),
+('Concepts fondamentaux', 20, 2, 2),
+('Projet pratique', 35, 3, 2),
+
+
+('Découverte', 15, 1, 3),
+('Apprentissage des bases', 30, 2, 3),
+('Mise en pratique', 40, 3, 3),
+
+
+('Introduction', 10, 1, 4),
+('Les fondamentaux', 25, 2, 4),
+('Application pratique', 35, 3, 4),
+
+('Présentation', 15, 1, 5),
+('Techniques avancées', 30, 2, 5),
+('Exercice final', 45, 3, 5),
+
+
+('Introduction', 10, 1, 6),
+('Cours complet', 25, 2, 6),
+('Projet final', 40, 3, 6);
+
+INSERT INTO enrollements(users_id, courses_id, progression)
+VALUES
+(2, 1, 0),
+(2, 2, 25),
+(2, 3, 50),
+
+(3, 1, 100),
+(3, 2, 40),
+(3, 4, 0),
+
+(4, 1, 60),
+(4, 3, 20),
+(4, 5, 0),
+
+(5, 2, 100),
+(5, 4, 75),
+(5, 6, 10),
+
+(6, 1, 30),
+(6, 5, 50),
+
+(7, 2, 60),
+(7, 3, 100),
+
+(8, 4, 20),
+(8, 6, 80),
+
+(9, 5, 100),
+(9, 6, 0);
