@@ -1,6 +1,4 @@
-
 <?php
-
 try {
     $pdo = new PDO(
         'mysql:host=db;dbname=skillnest;charset=utf8mb4',
@@ -9,7 +7,7 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 
-    echo "Connexion réussie !";
+    // echo "Connexion réussie !";
 
 } catch (PDOException $error) {
     die($error->getMessage());
