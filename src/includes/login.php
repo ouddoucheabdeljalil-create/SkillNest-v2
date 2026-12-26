@@ -1,15 +1,26 @@
 <?php 
     require "../config/database.php";
-    if(isset($_POST['email']) && isset($_POST['passowrd'])){
-        $stmt = pdo->prepare(
+    session_start();
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if(isset($_POST['email']) && isset($_POST['password'])){
+        $stmt = $pdo->prepare(
             "SELECT id , password_hash FROM users WHERE email = :email"
         );
         $stmt-> execute([
             'email' => (string) $_POST['email']
         ]);
         $foundUser = $stmt -> fetch(PDO::FETCH_ASSOC);
-        echo $foundUser;
-    }
+     
+        if(isset($foundUser['id'])){
+            if(password_verify($_POST['password'] , $foundUser['password_hash'])){
+                $_SESSION['user_id'] = $foundUser['id'];
+                echo 'ok';
+            }
+            else{
+                echo 'password incorect';
+            }
+        }
+    }}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -30,7 +41,7 @@
                 Sign in to continue your learning journey.
             </p>
 
-            <form class="login-form" action="login.php" method="POST">
+            <form class="login-form" method="POST">
 
                 <label for="email">Email Address</label>
                 <input
