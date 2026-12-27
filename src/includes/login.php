@@ -14,10 +14,11 @@
         if(isset($foundUser['id'])){
             if(password_verify($_POST['password'] , $foundUser['password_hash'])){
                 $_SESSION['user_id'] = $foundUser['id'];
-                echo 'ok';
+            
+                header("Location: ApprenantDash.php");
             }
             else{
-                echo 'password incorect';
+                echo 'password incorrect';
             }
         }
     }}
