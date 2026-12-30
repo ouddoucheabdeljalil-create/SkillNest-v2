@@ -79,7 +79,9 @@ else{
           <div class="course-icon">💻</div>
           <h3><?= htmlspecialchars($cours['titre'])?></h3>
           <p><?= htmlspecialchars($cours['descriptions'])?></p>
-         
+          <a href="inscription.php" class="course-btn">
+          S'inscrire
+          </a>
            <details>
             <summary>Informations sur le cours</summary>
            <?php $lessons = $pdo->query("select * from lessons where courses_id = {$cours['id']} ")->fetchAll(PDO::FETCH_ASSOC); ?>
